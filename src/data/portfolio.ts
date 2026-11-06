@@ -211,7 +211,7 @@ export const projects = [
   {
     name: "llm-eval-kit",
     tagline: "Offline LLM Evaluation Library",
-    live: "https://pypi.org/project/llm-eval-kit",
+    live: "https://pypi.org/project/llm-eval-kit-v1/",
     repo: "https://github.com/Inference-LAB/llm-eval-kit",
     journal: "/blog/deterministic-offline-evaluation-engine-llm-eval-kit",
     stack: ["Python", "sentence-transformers", "PyTorch", "NumPy", "pytest", "Scikit-learn"],
@@ -304,7 +304,7 @@ export const repos = [
     name: "llm-eval-kit",
     description: "Open-source Python library for offline, deterministic LLM evaluation with zero external judge API calls.",
     url: "https://github.com/Inference-LAB/llm-eval-kit",
-    homepage: "https://pypi.org/project/llm-eval-kit",
+    homepage: "https://pypi.org/project/llm-eval-kit-v1/",
     language: "Python",
   },
   {
@@ -709,7 +709,7 @@ export const resumeData = {
       org: "INFERENCE Lab Fellowship",
       period: "Jul 2026 – Present",
       bullets: [
-        "Published llm-eval-kit on PyPI (github.com/Inference-LAB/llm-eval-kit): offline, deterministic LLM evaluation requiring zero external API keys.",
+        "Published llm-eval-kit on PyPI (pypi.org/project/llm-eval-kit-v1): offline, deterministic LLM evaluation requiring zero external API keys.",
         "Implemented cosine semantic similarity with local sentence-transformers (all-MiniLM-L6-v2), regex refusal classification, and JSON schema validation at 100% Pytest coverage.",
       ],
     },

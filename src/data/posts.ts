@@ -35,7 +35,7 @@ export const posts: Post[] = [
     publisher: "INFERENCE Lab",
     officialUrl: "https://www.inference-lab.org/engineering/journal/llm-eval-kit-1789849273759",
     github: "https://github.com/Inference-LAB/llm-eval-kit",
-    pypi: "https://pypi.org/project/llm-eval-kit/",
+    pypi: "https://pypi.org/project/llm-eval-kit-v1/",
     rightsNotice:
       "© 2026 INFERENCE Lab. Originally published on the official INFERENCE Lab Engineering Journal. All intellectual rights reserved by INFERENCE Lab (Applied AI Research and Engineering Lab, Multan, Pakistan). Authored during the Engineering Fellowship Program (Cohort 2026). Shared here as an authorized technical portfolio record by Muhammad Maaz (Implementation Engineer). All artefacts are open and reproducible.",
     contributors: [
@@ -69,7 +69,7 @@ export const posts: Post[] = [
 **Program**: INFERENCE Lab Engineering Fellowship · Cohort 2026  
 **Publisher**: INFERENCE Lab ([Official Journal Publication](https://www.inference-lab.org/engineering/journal/llm-eval-kit-1789849273759))  
 **Authors**: Mahrukh Baig (Lead Engineer), Warisha Arshad (Evaluation Engineer), Muhammad Maaz (Implementation Engineer)  
-**Artifacts**: [GitHub Repository](https://github.com/Inference-LAB/llm-eval-kit) | [PyPI Package](https://pypi.org/project/llm-eval-kit/) | [Official Lab Note](https://www.inference-lab.org/engineering/journal/llm-eval-kit-1789849273759)  
+**Artifacts**: [GitHub Repository](https://github.com/Inference-LAB/llm-eval-kit) | [PyPI Package](https://pypi.org/project/llm-eval-kit-v1/) | [Official Lab Note](https://www.inference-lab.org/engineering/journal/llm-eval-kit-1789849273759)  
 **Classification**: Trustworthy AI / Offline Evaluation / LLM Systems Engineering  
 
 ---

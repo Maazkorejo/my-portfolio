@@ -41,7 +41,7 @@ export default function BlogPost() {
   }
 
   const installCmd = post.project?.includes("llm-eval-kit")
-    ? "pip install llm-eval-kit"
+    ? "pip install llm-eval-kit-v1"
     : post.project?.includes("CTX-Bridge")
     ? "pip install ctx-bridge"
     : null;
