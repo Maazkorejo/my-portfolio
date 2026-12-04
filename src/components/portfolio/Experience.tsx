@@ -110,6 +110,58 @@ export function Experience() {
               </ul>
             </div>
 
+            {/* Priority Deep-Dive Showcase (e.g. ExploitGrid Autonomous AI & PoC Pipeline) */}
+            {"exploitGridDeepDive" in e && e.exploitGridDeepDive && (
+              <div className="mt-6 rounded-xl border border-accent/40 bg-gradient-to-br from-accent/10 via-background to-background p-5 sm:p-6">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                  <div>
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider bg-accent text-accent-foreground font-bold mb-2">
+                      Priority Workstream · {e.exploitGridDeepDive.period}
+                    </span>
+                    <h4 className="font-display text-lg sm:text-xl font-bold text-foreground">
+                      {e.exploitGridDeepDive.title}
+                    </h4>
+                    <p className="font-mono text-xs text-accent mt-0.5">
+                      {e.exploitGridDeepDive.role} · {e.exploitGridDeepDive.platform}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="mb-4">
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground font-semibold mb-2">
+                    Core Engineering Principles
+                  </p>
+                  <div className="grid sm:grid-cols-2 gap-2">
+                    {e.exploitGridDeepDive.principles.map((pr, pIdx) => (
+                      <div
+                        key={pIdx}
+                        className="rounded-lg border border-border/80 bg-card/70 px-3 py-2 text-[11px] text-muted-foreground leading-relaxed"
+                      >
+                        <span className="text-accent font-mono font-semibold mr-1.5">0{pIdx + 1}.</span>
+                        {pr}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="grid md:grid-cols-2 gap-3">
+                  {e.exploitGridDeepDive.tracks.map((tr, tIdx) => (
+                    <div
+                      key={tIdx}
+                      className="rounded-lg border border-border bg-card p-3.5 space-y-1.5"
+                    >
+                      <h5 className="font-mono text-xs font-bold text-foreground">
+                        {tr.name}
+                      </h5>
+                      <p className="text-[11px] text-muted-foreground leading-relaxed">
+                        {tr.details}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
             {/* Attached Verification Documents & Certificates */}
             {"documents" in e && Array.isArray(e.documents) && e.documents.length > 0 && (
               <div className="border-t border-border/70 mt-6 pt-6">

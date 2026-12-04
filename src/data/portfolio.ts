@@ -422,6 +422,64 @@ export const certificateImages = [
 
 export const experience = [
   {
+    role: "Full Stack & AI Developer Intern (AI Engineer — ExploitGrid)",
+    org: "Nebulark (ExploitGrid & IDP SaaS · Islamabad, Remote)",
+    logo: nebularkLogo,
+    period: "Jul 2026 – Jan 2027",
+    badge: "Priority · Completed Term & Extended to Jan 2027",
+    points: [
+      "AI Engineer for ExploitGrid (Sep – Dec 2026): Designed, built, tested, and packaged the autonomous CVE vulnerability enrichment & hardened Two-Pass PoC analysis pipeline (exploitgrid.net / api.exploitgrid.net).",
+      "Phase 1 Deterministic & MicroVM Pipeline: Built 5-stage pipeline (NVD/cvelistV5/OSV.dev fetcher -> Git diff harvester -> Tree-Sitter AST locator for C/Go/Java/Python -> GOLD/SILVER/BRONZE tier_policies.json builder -> schema validator & dispatcher) plus MicroVM vsock telemetry, 50-CVE benchmark (run_50_exploitgrid_cves.py), and Week 5 staging soft-launch.",
+      "Phase 2 Track A (CVE Enrichment): Built ai_cve_enricher.py & ai_grounding_gate.py to verify every cited file path, URL, and line range against harvested diffs; verified live on CVE-2026-123158 (OpenSSH < 10.6p2, $0.00 on gemini-3.5-flash), CVE-2026-119345 (Cocos AI TOCTOU), CVE-2024-21626 (runc), and CVE-2025-29927.",
+      "Phase 2 Track B (Hardened Two-Pass PoC Analyzer): Built poc_pipeline_orchestrator.py with 40-char commit SHA pinning, zip-bomb guards (200 entries / 20 MB), magic-byte binary detection (ELF/MZ/Mach-O), deterministic IOC scanner (poc_static_scanner.py), independent Two-Pass LLM review (anti-anchoring), quote substring verification, and deterministic severity floor reconciliation (poc_verdict_reconciler.py).",
+      "Model Benchmarking & Deliverables: Benchmarked Gemini 3.5 Flash (9.8/10, 1M ctx, $0.00), Groq LPUs (<1.2s–2.5s), Mistral/Codestral, Zhipu GLM-5.3, and local Qwen2.5-0.5B/Ollama; packaged Analysis pipeline.zip (34 files, 25 offline pytest tests) and Drizzle ORM (pocAnalyses) + Zod contracts for exploit_grid_be.",
+      "IDP SaaS & Full-Stack Term (Jul – Oct 2026): Completed official 3-month term (Letter# 012-623-10) with merit extension through 31 Jan 2027; benchmarked 14 OCR/layout tools, built 3-tier hybrid extraction (80–90% cost cut), Ray 3.3x parallel PDF batching, DocLayout-YOLO fine-tuning, and PostgreSQL RLS.",
+    ],
+    exploitGridDeepDive: {
+      title: "ExploitGrid: Autonomous AI & Hardened PoC Analysis Pipeline",
+      role: "AI Engineer, ExploitGrid (Nebulark)",
+      period: "Sep 2026 – Dec 2026 (Active)",
+      platform: "exploitgrid.net · api.exploitgrid.net · POST /api/external/exploits/:id/analysis",
+      principles: [
+        "Deterministic Floors Over Raw LLM Trust: LLMs can raise severity or explain, never lower a deterministic safety floor.",
+        "Zero Host Execution: Untrusted PoCs streamed in-memory as zip archives with zip-bomb & magic-byte guards.",
+        "Provider-Agnostic OpenAI SDK: Instant model swaps via ai_llm_client.py (.env / CLI flags).",
+        "Test-First & Offline-Verifiable: 25 offline pytest tests running in ~4.4–6.8s with zero API keys.",
+      ],
+      tracks: [
+        {
+          name: "Phase 1 · Deterministic & MicroVM Pipeline",
+          details:
+            "stage1_advisory_fetcher.py (NVD, cvelistV5, OSV.dev) -> stage2_git_diff_harvester.py -> stage3_ast_locator.py (Tree-Sitter C/Go/Java/Python) -> stage4_schema_builder.py (GOLD/SILVER/BRONZE tier_policies.json) -> stage5_schema_validator.py & stage5_api_dispatcher.py. Includes microvm_orchestrator.py, vsock_telemetry_driver.py, run_50_exploitgrid_cves.py, and week5_staging_runner.py.",
+        },
+        {
+          name: "Phase 2 Track A · CVE Enrichment (ai_cve_enricher.py)",
+          details:
+            "ai_evidence_fetcher.py + zero-temp structured JSON extraction (ai_llm_client.py) + ai_grounding_gate.py stripping hallucinated URLs or out-of-hunk lines. Live verified: CVE-2026-123158 (OpenSSH < 10.6p2, SILVER, 26.10s, $0.00), CVE-2026-119345 (Cocos AI TOCTOU, 17s), CVE-2024-21626 (runc), CVE-2025-29927.",
+        },
+        {
+          name: "Phase 2 Track B · Hardened Two-Pass PoC Analyzer (poc_pipeline_orchestrator.py)",
+          details:
+            "40-char HEAD SHA pinning, zip-bomb limits (200 entries, 20 MB decompressed, 2 MB viewable), ELF/MZ/Mach-O magic-byte detection, poc_static_scanner.py (hardcoded IPs, curl|sh, base64-exec, ~/.ssh & /etc/shadow), Independent Pass 1 (EXPLOIT/WRITEUP/SCANNER/STUB/TROJAN) & Pass 2 (backdoor review with zero Pass 1 knowledge), poc_verdict_reconciler.py (max(llm_verdict, coverage_floor, scanner_floor) + quote substring verification), and Pydantic v2 ExploitAnalysisRecord.",
+        },
+        {
+          name: "Model Benchmarking & Backend Contracts (exploit_grid_be)",
+          details:
+            "Benchmarked Gemini 3.5 Flash (9.8/10, 1M ctx, $0.00), Groq LPUs (gpt-oss-120b/20b, qwen3.8-27b, <1.2s–2.5s), Mistral/Codestral, Zhipu GLM-5.3, and local Qwen2.5-0.5B/Ollama. Delivered Analysis pipeline.zip (34 files, ~184 KB, 25 pytest tests) + Drizzle ORM pocAnalyses table & Zod PocAnalysisPayloadSchema / submitExploitSchema.",
+        },
+      ],
+    },
+    documents: [
+      {
+        title: "Certificate of Completion — Full Stack Developer Internship",
+        badge: "Completion Certificate",
+        issuer: "Nebulark · Letter# 012-623-10 · Zia Ullah, HR Manager",
+        images: [nebularkCompletionCert],
+        verifyUrl: "https://nebulark.net",
+      },
+    ],
+  },
+  {
     role: "Back-End AI Engineering Intern",
     org: "FlyRank.ai (Casper, WY · Remote)",
     logo: flyrankLogo,
@@ -454,29 +512,6 @@ export const experience = [
         issuer: "Arijana Ibrović, Director · FlyRank.ai",
         images: [flyrankEvalP1, flyrankEvalP2],
         verifyUrl: "https://internship.flyrank.ai/verify?id=FR-D8-2C53C-C9AA4",
-      },
-    ],
-  },
-  {
-    role: "Full Stack & AI Developer Intern",
-    org: "Nebulark (IDP SaaS · Islamabad, Remote)",
-    logo: nebularkLogo,
-    period: "Jul 2026 – Jan 2027",
-    badge: "Completed Term · Extended to Jan 2027",
-    points: [
-      "Completed official 3-month internship term (20 Jul 2026 – 20 Oct 2026) contributing across full-stack and IDP engineering; awarded merit-based contract extension through 31 January 2027.",
-      "Conducted a comprehensive 14-tool benchmark across OCR, layout parsing, and table extraction engines (Docling, Mistral-OCR-4, Chandra-OCR, DocLayout-YOLO, Reducto, LandingAI DPT-3, PaddleOCR, LiteParse).",
-      "Architected a 3-tier cost-optimized hybrid extraction pipeline (0.5s LiteParse heuristic pre-check -> local Docling on CPU -> Mistral-OCR-4 / Chandra-OCR cloud fallback), slashing cloud API costs by 80–90%.",
-      "Implemented Ray parallel actor processing achieving 3.3x speedup for batch PDF document extraction; fine-tuned DocLayout-YOLO (9 document layout classes) using Label-Studio annotations.",
-      "Contributed to full-stack web application development, testing, debugging, OpenMAIC provider-registry review, and enforced PostgreSQL Row-Level Security (RLS) policies for multi-tenant isolation.",
-    ],
-    documents: [
-      {
-        title: "Certificate of Completion — Full Stack Developer Internship",
-        badge: "Completion Certificate",
-        issuer: "Nebulark · Letter# 012-623-10 · Zia Ullah, HR Manager",
-        images: [nebularkCompletionCert],
-        verifyUrl: "https://nebulark.net",
       },
     ],
   },
@@ -692,16 +727,14 @@ export const resumeData = {
   ],
   experience: [
     {
-      role: "Full Stack & AI Developer Intern",
+      role: "Full Stack & AI Developer Intern (AI Engineer — ExploitGrid)",
       org: "Nebulark",
       period: "Jul 2026 – Jan 2027 (Extended)",
       bullets: [
-        "Completed official 3-month term (20 Jul – 20 Oct 2026); awarded contract extension to Jan 2027 based on core IDP benchmark and full-stack engineering delivery.",
-        "Built deterministic AST vulnerability enrichment pipeline (ExploitGrid v0 Engine) with Tree-Sitter across Go, Python, C, and JS, isolating exact vulnerable function boundaries and git patch diffs with 0% AI hallucination.",
-        "Shipped GitHub Marketplace Action (exploitgrid-dependency-scanner) in TypeScript; wrote 30 tests on the native node:test runner, 100% pass in 8.94s with zero external test dependencies.",
-        "Implemented lockfile analysis for npm schemas v1/v2/v3, normalizing ranges with semver.minVersion and processing dependencies in 250-package chunks through BullMQ Redis queue workers.",
-        "Designed 3-tier IDP routing for a 14-tool benchmark (LiteParse pre-check → Docling local CPU parser → Mistral OCR-4 cloud fallback), cutting cloud OCR cost by 80–90%.",
-        "Parallelized PDF page rendering and object detection with a Ray Actor worker pool: 3.3x speedup, 20 PDFs in 3.61s.",
+        "AI Engineer for ExploitGrid (Sep – Dec 2026): Architected autonomous CVE enrichment (ai_cve_enricher.py, ai_grounding_gate.py) and hardened Two-Pass PoC Analyzer (poc_pipeline_orchestrator.py) with 40-char SHA pinning, zip-bomb/magic-byte guards, deterministic IOC scanner (poc_static_scanner.py), anti-anchoring Two-Pass LLM review, quote substring verification, and severity floor reconciliation (poc_verdict_reconciler.py).",
+        "Phase 1 Deterministic & MicroVM Pipeline: Built 5-stage CVE pipeline (NVD/cvelistV5/OSV.dev, Git diff harvester, Tree-Sitter AST locator, GOLD/SILVER/BRONZE tier_policies.json, schema validator/dispatcher), MicroVM vsock telemetry, 50-CVE benchmark, and Week 5 staging soft-launch.",
+        "Model Benchmarking & Backend Contracts: Benchmarked Gemini 3.5 Flash (9.8/10, 1M ctx, $0.00), Groq LPUs (<1.2s–2.5s), Mistral/Codestral, Zhipu GLM-5.3, and local Qwen2.5-0.5B/Ollama; delivered Analysis pipeline.zip (34 files, 25 offline pytest tests) + Drizzle ORM pocAnalyses & Zod contracts for exploit_grid_be.",
+        "Completed official 3-month term (20 Jul – 20 Oct 2026); awarded merit contract extension to Jan 2027; designed 3-tier IDP routing for 14-tool benchmark (80–90% cost cut) and Ray Actor PDF batching (3.3x speedup).",
       ],
     },
     {
